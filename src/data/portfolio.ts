@@ -144,9 +144,23 @@ export interface ExperienceEntry {
   location: string
   period: string
   description: string
+  bullets?: string[]
 }
 
 export const experience: ExperienceEntry[] = [
+  {
+    id: 'sattva-chakra-exp',
+    title: 'Android Engineer (Personal Project)',
+    company: 'Sattva Chakra, Catalyst Apps',
+    location: 'London, UK',
+    period: 'Present',
+    description: 'Life-balance Android app in active development, started during a planned career break.',
+    bullets: [
+      'Building the app end-to-end in Kotlin and Jetpack Compose, covering architecture, data layer and UI',
+      'Exploring Compose Multiplatform to assess sharing UI with iOS',
+      'Using AI-assisted development tools such as Cursor and JetBrains AI Assistant in day-to-day workflow',
+    ],
+  },
   {
     id: 'clearscore-exp',
     title: 'Mobile Engineer',

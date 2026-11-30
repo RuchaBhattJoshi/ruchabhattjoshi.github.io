@@ -261,8 +261,8 @@ function WorkSection() {
         <h2 id="work-heading" className="section-heading">Case studies</h2>
         <div className="projects-grid">
           {projects
-            // RANGE card — hidden for now, remove the .filter() line to re-enable
-            .filter((p) => p.id !== 'multi-sector')
+            // Hidden for now — remove an id from this list to re-enable that card
+            .filter((p) => !HIDDEN_PROJECT_IDS.includes(p.id))
             .map((p) => (
               <ProjectCard key={p.id} project={p} />
             ))}
@@ -313,6 +313,13 @@ function ExperienceSection() {
                 {entry.location} &nbsp;·&nbsp; {entry.period}
               </p>
               <p className="exp-description">{entry.description}</p>
+              {entry.bullets && (
+                <ul className="exp-bullets">
+                  {entry.bullets.map((b) => (
+                    <li key={b}>{b}</li>
+                  ))}
+                </ul>
+              )}
             </li>
           ))}
         </ol>
@@ -320,6 +327,9 @@ function ExperienceSection() {
     </section>
   )
 }
+
+// 'multi-sector' = RANGE card, 'ship-in-7' = Ship in 7 card
+const HIDDEN_PROJECT_IDS = ['multi-sector', 'ship-in-7']
 
 const JOURNEY_DOT_COLORS = ['#3C7FFF', '#7F52FF', '#E0529C'] as const
 

@@ -723,6 +723,21 @@ ul, ol {
   overflow-wrap: break-word;
 }
 
+.exp-bullets {
+  list-style: disc;
+  margin: 0.5rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.9rem;
+  color: var(--text-body);
+  line-height: 1.7;
+  max-width: 68ch;
+  overflow-wrap: break-word;
+}
+
+.exp-bullets li + li {
+  margin-top: 0.25rem;
+}
+
 /* =========================================================
    JOURNEY
    ========================================================= */
@@ -1101,7 +1116,8 @@ ul, ol {
     font-size: 0.65rem;
   }
 
-  .exp-description {
+  .exp-description,
+  .exp-bullets {
     font-size: 0.85rem;
     max-width: 100%;
   }
